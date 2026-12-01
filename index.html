@@ -396,10 +396,10 @@
     <h1>smolcluster</h1>
     <p class="hero-subtitle">Distributed Deep Learning Library for Heterogeneous Hardware</p>
     <p class="hero-desc">
-      Train and serve neural networks across Mac minis, Raspberry Pis, MacBooks, and Windows machines  -  using only Python's socket library. No NCCL, no MPI, no infrastructure assumptions.
+      Train and serve neural networks across Mac minis, Raspberry Pis, MacBooks, and Windows machines using only PyTorch and Python's socket library, without NCCL or MPI.
     </p>
     <p class="hero-desc" style="font-size:0.95em; opacity:0.8;">
-      smolcluster is an educational project built for learning how distributed training and inference work from the ground up. The codebase is written to be easy to follow, not to be fast or production-ready. It is under heavy development.
+      smolcluster is an educational project for learning how distributed training and inference work from the ground up. The codebase prioritizes readability over speed and is under active development.
     </p>
     <div class="hero-btns">
       <a href="https://github.com/YuvrajSingh-mist/smolcluster" class="btn btn-primary" target="_blank" rel="noopener">
@@ -418,13 +418,12 @@
     <h2 class="section-title" id="heading-overview">Overview</h2>
     <div class="prose">
       <p>
-        <strong>smolcluster</strong> is an educational distributed deep learning project built to make it easy to learn how distributed training and inference work from the ground up. It runs across heterogeneous hardware using PyTorch and raw Python sockets. The code is written to be readable and easy to follow  -  it is not an optimized or production-ready library, and is under heavy active development.
+        <strong>smolcluster</strong> implements distributed training and inference across mixed consumer hardware using PyTorch and raw Python sockets. It is built for learning rather than production throughput, with code kept small and readable while the project is under active development.
       </p>
       <p>
-        The library supports various distributed training algorithms including Fully Sharded Data Parallelism (FSDP),
-        Classic Data Parallelism (ClassicDP), Elastic Distributed Parallelism (EDP),
-        Model Parallelism, Model Parallelism with Pipeline, and Expert Parallelism. It runs on diverse hardware including
-        Mac minis, Raspberry Pis, MacBooks, and Windows machines.
+        It includes Fully Sharded Data Parallelism (FSDP), Classic Data Parallelism (ClassicDP),
+        Elastic Distributed Parallelism (EDP), Model Parallelism, Pipeline Model Parallelism,
+        and Expert Parallelism, running across Mac minis, Raspberry Pis, MacBooks, and Windows machines.
       </p>
     </div>
   </div>
@@ -444,32 +443,32 @@
       <tbody>
         <tr>
           <td>FSDP (ZeRO Stage 0/1)</td>
-          <td>Memory-constrained nodes  -  ZeRO Stage 1 gives ~1/N memory per worker via optimizer state partitioning</td>
+          <td>Memory-constrained nodes; ZeRO Stage 1 cuts memory to ~1/N per worker via optimizer state partitioning</td>
         </tr>
         <tr>
           <td>ClassicDP (All-Reduce)</td>
-          <td>Balanced clusters  -  ring all-reduce gradient averaging with configurable bounded staleness</td>
+          <td>Balanced clusters; ring all-reduce gradient averaging with configurable bounded staleness</td>
         </tr>
         <tr>
           <td>EDP (Elastic DP)</td>
-          <td>Heterogeneous clusters  -  async with stale gradient tolerance, resilient to stragglers</td>
+          <td>Heterogeneous clusters; async training with stale gradient tolerance that handles stragglers</td>
         </tr>
         <tr>
           <td>SyncPS (Parameter Server)</td>
-          <td>Homogeneous clusters  -  barrier-based synchronization, strict consistency</td>
+          <td>Homogeneous clusters; barrier-based synchronization with strict consistency</td>
         </tr>
         <tr>
           <td>Expert Parallelism</td>
-          <td>MoE models  -  distributed expert assignment across nodes</td>
+          <td>MoE models; distributed expert assignment across nodes</td>
         </tr>
         <tr>
           <td>Model Parallelism</td>
-          <td>Large model inference  -  layer-wise distribution with streaming token generation</td>
+          <td>Large model inference; layer-wise distribution with streaming token generation</td>
         </tr>
       </tbody>
     </table>
     <p style="margin-top: 1rem; font-size: 0.87rem; color: var(--text-ter);">
-      All algorithms support configurable bounded staleness  -  K=0 for strict sync, K&gt;0 for async up to K steps.
+      All algorithms support configurable bounded staleness (K=0 for strict sync, K&gt;0 for async up to K steps).
     </p>
   </div>
 </section>
@@ -519,49 +518,49 @@ bash scripts/inference/launch_api.sh</code></pre>
     <h3 class="subsection-title">Distributed Training Algorithms</h3>
     <div class="prose">
       <ul>
-        <li><strong>Fully Sharded Data Parallelism (FSDP)</strong>  -  ZeRO-optimized data parallelism with configurable optimizer state partitioning. Supports Stage 0 (All-Reduce) and Stage 1 (ZeRO optimizer partitioning) for ~1/N memory reduction. Includes bounded staleness for flexible async training.</li>
-        <li><strong>Classic Data Parallelism (ClassicDP)</strong>  -  All-Reduce based data parallelism with bounded staleness control. Workers exchange gradients directly in a fully connected topology with configurable synchronization flexibility.</li>
-        <li><strong>Elastic Distributed Parallelism (EDP)</strong>  -  Asynchronous data parallelism with stale gradient tolerance, ideal for heterogeneous clusters.</li>
-        <li><strong>Model Parallelism (MP)</strong>  -  Layer-wise model distribution perfect for large models and inference serving.</li>
-        <li><strong>Model Parallelism with Pipeline (MPPipeline)</strong>  -  Pipeline-based model parallelism with inter-layer communication and overlapped computation for improved throughput and reduced latency during inference.</li>
-        <li><strong>Expert Parallelism (EP)</strong>  -  Sparse mixture-of-experts (MoE) training with distributed expert assignment across nodes. Demonstrates training of sparse models with expert routing across nodes.</li>
+        <li><strong>Fully Sharded Data Parallelism (FSDP):</strong> ZeRO-style data parallelism with Stage 0 (All-Reduce) and Stage 1 (optimizer state partitioning for ~1/N memory per worker), plus bounded staleness for async training.</li>
+        <li><strong>Classic Data Parallelism (ClassicDP):</strong> All-Reduce data parallelism where workers exchange gradients directly in a fully connected topology, with configurable bounded staleness.</li>
+        <li><strong>Elastic Distributed Parallelism (EDP):</strong> asynchronous data parallelism with stale gradient tolerance, built for mixed-speed clusters.</li>
+        <li><strong>Model Parallelism (MP):</strong> layer-wise model distribution for large models and inference serving.</li>
+        <li><strong>Model Parallelism with Pipeline (MPPipeline):</strong> pipeline model parallelism that overlaps inter-layer transfers with computation during inference.</li>
+        <li><strong>Expert Parallelism (EP):</strong> sparse mixture-of-experts (MoE) training with expert routing distributed across nodes.</li>
       </ul>
     </div>
 
     <h3 class="subsection-title">Distributed Inference</h3>
     <div class="callout">
-      <strong>&#9733; Zero-Config Node Discovery via grove</strong>  - 
+      <strong>Zero-Config Node Discovery via grove:</strong>
       <a href="https://github.com/swarnim-j/grove" target="_blank" rel="noopener">grove</a>
-      (built by <a href="https://github.com/swarnim-j" target="_blank" rel="noopener">Swarnim Jain</a>, integrated into smolcluster)
-      handles automatic node discovery over mDNS on Mac and TCP + Zeroconf on Linux/Jetson  -  no SSH, no static IPs needed.
-      Includes a live per-rank TUI dashboard. Launch with <code>grove start &lt;script&gt; -n N</code> on the coordinator
+      (built by <a href="https://github.com/swarnim-j" target="_blank" rel="noopener">Swarnim Jain</a> and integrated into smolcluster)
+      handles automatic node discovery over mDNS on Mac and TCP + Zeroconf on Linux/Jetson, without SSH or static IPs.
+      It also includes a live per-rank TUI dashboard. Launch with <code>grove start &lt;script&gt; -n N</code> on the coordinator
       and <code>grove join</code> on each worker.
     </div>
     <div class="prose">
       <ul>
-        <li><strong>Supported Inference Algorithms</strong>  -  Pipeline Parallelism and Data Parallelism (DP).</li>
-        <li><strong>Streaming Token Generation</strong>  -  Real-time token-by-token generation with activations forwarded sequentially through distributed layers.</li>
-        <li><strong>FastAPI Backend</strong>  -  RESTful API server for easy integration with web and mobile clients (iPad, browsers, etc.).</li>
-        <li><strong>Multi-Device Support</strong>  -  Serve models across heterogeneous hardware (Mac minis, Raspberry Pis) with automatic activation routing.</li>
-        <li><strong>Interactive Chat Interface</strong>  -  React-based web UI and iOS Swift app for real-time interaction with distributed models.</li>
+        <li><strong>Supported Inference Algorithms:</strong> Pipeline Parallelism and Data Parallelism (DP).</li>
+        <li><strong>Streaming Token Generation:</strong> token-by-token generation with activations forwarded sequentially across distributed layers.</li>
+        <li><strong>FastAPI Backend:</strong> REST API server for connecting web and mobile clients (iPad, browsers, and more).</li>
+        <li><strong>Multi-Device Support:</strong> serve models across Mac minis and Raspberry Pis with automatic activation routing.</li>
+        <li><strong>Interactive Chat Interface:</strong> React web UI and iOS Swift app for chatting with distributed models.</li>
       </ul>
     </div>
 
     <h3 class="subsection-title">Hardware Support</h3>
     <div class="prose">
-      <p>Train and run inference across heterogeneous hardware including Mac minis, Raspberry Pis, MacBooks, Windows machines, and iPad clients.</p>
+      <p>Train and run inference across Mac minis, Raspberry Pis, MacBooks, Windows machines, and iPad clients.</p>
     </div>
 
     <h3 class="subsection-title">Model Support</h3>
     <div class="prose">
-      <p>Built-in support via the <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">Hugging Face Transformers</a> library for Data Parallelism (DP). For Model Parallelism (MP), GPT-2 (117M) is currently supported, with support for additional models coming soon.</p>
+      <p>Data Parallelism (DP) works with models from <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">Hugging Face Transformers</a>. Model Parallelism (MP) currently supports GPT-2 (117M), with more models planned.</p>
     </div>
 
     <h3 class="subsection-title">Monitoring &amp; Logging</h3>
     <div class="prose">
       <ul>
-        <li><strong>Weights &amp; Biases Integration</strong>  -  Automatic tracking of training metrics, gradient norms, and hardware utilization.</li>
-        <li><strong>Web Interface</strong>  -  React-based chat UI for GPT inference with real-time streaming responses.</li>
+        <li><strong>Weights &amp; Biases Integration:</strong> logs training metrics, gradient norms, and hardware utilization automatically.</li>
+        <li><strong>Web Interface:</strong> React chat UI for GPT inference with streaming responses.</li>
       </ul>
     </div>
   </div>
@@ -632,7 +631,7 @@ bash scripts/inference/launch_api.sh</code></pre>
         </iframe>
       </div>
       <div class="video-caption" style="text-align: center;">
-        <strong>grove  -  Zero-Config Cluster Discovery</strong>
+        <strong>grove: Zero-Config Cluster Discovery</strong>
         <ul style="list-style: none; padding: 0; margin-top: 0.4rem;">
           <li>Package by <a href="https://github.com/swarnim-j" target="_blank" rel="noopener">Swarnim Jain</a>, integrated into smolcluster</li>
           <li>Auto node discovery over mDNS (Mac) / TCP + Zeroconf (Linux)</li>
@@ -648,43 +647,43 @@ bash scripts/inference/launch_api.sh</code></pre>
   <div class="container">
     <h2 class="section-title" id="heading-technical">Technical Details</h2>
     <div class="prose">
-      <p>smolcluster implements distributed training and inference across heterogeneous hardware. Each algorithm is written to clearly illustrate how that paradigm works  -  different cluster configurations, network topologies, and communication patterns  -  rather than to maximize throughput.</p>
+      <p>Each algorithm in smolcluster is written to show how a specific cluster layout, network topology, and communication pattern works in practice, prioritizing clarity over raw throughput.</p>
 
       <h3 class="subsection-title" style="margin-top: 1rem;">Communication Infrastructure</h3>
       <ul>
-        <li><strong>Socket-based Communication</strong>  -  Raw TCP sockets for reliable, low-level control over gradient and activation transfers between nodes. No dependency on MPI or specialized networking libraries.</li>
-        <li><strong>Pickle Serialization</strong>  -  PyTorch tensors serialized with pickle for straightforward network transmission, with optional gradient quantization for bandwidth reduction.</li>
-        <li><strong>Asynchronous I/O</strong>  -  Non-blocking socket operations enable workers to compute while waiting for network transfers in EDP mode.</li>
+        <li><strong>Socket-based Communication:</strong> raw TCP sockets handle gradient and activation transfers directly between nodes, with no MPI or specialized networking libraries.</li>
+        <li><strong>Pickle Serialization:</strong> PyTorch tensors are serialized with pickle for network transmission, with optional gradient quantization to reduce bandwidth.</li>
+        <li><strong>Asynchronous I/O:</strong> non-blocking sockets let workers keep computing while waiting on network transfers in EDP mode.</li>
       </ul>
 
       <h3 class="subsection-title">Distributed Training Modes</h3>
       <ul>
-        <li><strong>Elastic Distributed Parallelism (EDP)</strong>  -  Workers train independently with stale gradient tolerance. The parameter server accepts gradients from any model version, making it resilient to stragglers and network latency variance. Workers periodically pull the latest weights without synchronization barriers.</li>
-        <li><strong>Model Parallelism</strong>  -  Sequential layer distribution across nodes with activation forwarding. Enables training and inference of models exceeding single-device memory. Each worker holds a subset of layers and forwards activations to the next rank.</li>
-        <li><strong>Pipeline Model Parallelism</strong>  -  Temporal pipeline parallelism with multiple microbatches in-flight across stages. Reduces bubble size and improves GPU/device utilization during training of large models.</li>
-        <li><strong>Expert Parallelism</strong>  -  Distributed training of mixture-of-experts models with expert placement across nodes. Demonstrates sparse model training with expert routing across heterogeneous devices.</li>
+        <li><strong>Elastic Distributed Parallelism (EDP):</strong> workers train independently with stale gradient tolerance. The parameter server accepts gradients from any model version, so stragglers and variable network latency do not stall the cluster. Workers pull updated weights periodically without synchronization barriers.</li>
+        <li><strong>Model Parallelism:</strong> sequential layer distribution across nodes with activation forwarding, letting you train and serve models that exceed single-device memory. Each worker holds a slice of layers and forwards activations to the next rank.</li>
+        <li><strong>Pipeline Model Parallelism:</strong> temporal pipeline parallelism with multiple microbatches in flight across stages, reducing idle bubbles and raising device utilization on larger models.</li>
+        <li><strong>Expert Parallelism:</strong> distributed mixture-of-experts training with experts placed across nodes and routed across mixed hardware.</li>
       </ul>
 
       <h3 class="subsection-title">Data Management</h3>
       <ul>
-        <li><strong>Automatic Data Partitioning</strong>  -  Dataset automatically sharded across workers based on global rank and world size, ensuring no data overlap.</li>
-        <li><strong>Deterministic Shuffling</strong>  -  Seeded random number generators ensure reproducible data ordering across runs.</li>
-        <li><strong>Streaming Support</strong>  -  Streaming data loading for large datasets with PyTorch DataLoader integration.</li>
+        <li><strong>Automatic Data Partitioning:</strong> shards the dataset across workers by global rank and world size with no overlap.</li>
+        <li><strong>Deterministic Shuffling:</strong> seeded random number generators keep data ordering reproducible across runs.</li>
+        <li><strong>Streaming Support:</strong> streams large datasets through PyTorch DataLoader.</li>
       </ul>
 
       <h3 class="subsection-title">Fault Tolerance &amp; Monitoring</h3>
       <ul>
-        <li><strong>Checkpointing</strong>  -  Periodic model snapshots with configurable intervals. Supports resuming training from the latest checkpoint after failures.</li>
-        <li><strong>Weights &amp; Biases Integration</strong>  -  Automatic logging of training metrics, gradient norms, per-layer statistics, and system metrics (GPU utilization, memory usage, network throughput).</li>
-        <li><strong>Timeout Handling</strong>  -  Configurable timeouts prevent deadlocks when workers fail or network partitions occur.</li>
+        <li><strong>Checkpointing:</strong> saves periodic model snapshots at configurable intervals so training can resume after a failure.</li>
+        <li><strong>Weights &amp; Biases Integration:</strong> logs training metrics, gradient norms, per-layer statistics, and system metrics (GPU utilization, memory usage, and network throughput).</li>
+        <li><strong>Timeout Handling:</strong> configurable timeouts prevent deadlocks when workers drop or network partitions happen.</li>
       </ul>
 
       <h3 class="subsection-title">Performance Optimizations</h3>
       <ul>
-        <li><strong>Gradient Quantization</strong>  -  Optional 8-bit quantization reduces gradient transfer size by 4&times; with minimal accuracy impact.</li>
-        <li><strong>CPU-based Computation</strong>  -  Designed to utilize CPU cores on commodity hardware (Mac minis, Raspberry Pis) rather than requiring GPUs.</li>
-        <li><strong>Mixed Precision Training</strong>  -  FP16 automatic mixed precision support for compatible hardware to accelerate training.</li>
-        <li><strong>Gradient Accumulation</strong>  -  Simulates larger batch sizes by accumulating gradients over multiple micro-batches before updating.</li>
+        <li><strong>Gradient Quantization:</strong> optional 8-bit quantization cuts gradient transfer size by 4&times; with minimal accuracy impact.</li>
+        <li><strong>CPU-based Computation:</strong> runs on CPU cores in commodity machines (Mac minis, Raspberry Pis) when GPUs are not available.</li>
+        <li><strong>Mixed Precision Training:</strong> FP16 automatic mixed precision support for compatible hardware.</li>
+        <li><strong>Gradient Accumulation:</strong> simulates larger batch sizes by accumulating gradients across multiple microbatches before stepping.</li>
       </ul>
     </div>
   </div>
@@ -694,31 +693,31 @@ bash scripts/inference/launch_api.sh</code></pre>
 <section id="docs" aria-labelledby="heading-docs">
   <div class="container">
     <h2 class="section-title" id="heading-docs">Documentation</h2>
-    <p style="color: var(--text-sec); font-size: 0.95rem; margin-bottom: 1.25rem;">Comprehensive guides to help you get the most out of smolcluster:</p>
+    <p style="color: var(--text-sec); font-size: 0.95rem; margin-bottom: 1.25rem;">Guides for setting up and running smolcluster:</p>
     <ul class="docs-list">
       <li>
         <a href="https://github.com/YuvrajSingh-mist/smolcluster/blob/master/docs/setup_cluster.md" target="_blank" rel="noopener">Cluster Setup</a>
-        <span> -  Hardware configuration, network topology, SSH setup</span>
+        <span>Hardware configuration, network topology, and SSH setup</span>
       </li>
       <li>
         <a href="https://github.com/YuvrajSingh-mist/smolcluster/blob/master/docs/networking.md" target="_blank" rel="noopener">Network Configuration</a>
-        <span> -  Thunderbolt bridges, Ethernet, mDNS discovery</span>
+        <span>Thunderbolt bridges, Ethernet, and mDNS discovery</span>
       </li>
       <li>
         <a href="https://github.com/YuvrajSingh-mist/smolcluster/blob/master/docs/training.md" target="_blank" rel="noopener">Training Guide</a>
-        <span> -  Algorithm comparison, launch scripts, hyperparameters</span>
+        <span>Algorithm comparison, launch scripts, and hyperparameters</span>
       </li>
       <li>
         <a href="https://github.com/YuvrajSingh-mist/smolcluster/blob/master/docs/configuration.md" target="_blank" rel="noopener">Configuration</a>
-        <span> -  YAML config reference for cluster and model settings</span>
+        <span>YAML config reference for cluster and model settings</span>
       </li>
       <li>
         <a href="https://github.com/YuvrajSingh-mist/smolcluster/blob/master/docs/inference.md" target="_blank" rel="noopener">Inference Guide</a>
-        <span> -  Model parallelism, FastAPI server, streaming SSE</span>
+        <span>Model parallelism, FastAPI server, and streaming SSE</span>
       </li>
       <li>
         <a href="https://github.com/YuvrajSingh-mist/smolcluster/blob/master/docs/logging.md" target="_blank" rel="noopener">Logging Setup</a>
-        <span> -  Grafana + Loki distributed log aggregation</span>
+        <span>Grafana + Loki distributed log aggregation</span>
       </li>
     </ul>
   </div>

@@ -1,0 +1,43 @@
+# smolcluster - Full Documentation Digest
+
+> Educational distributed deep learning library for heterogeneous hardware using PyTorch and raw Python sockets, without NCCL or MPI.
+
+Canonical URL: https://smolcluster.com/
+GitHub Repository: https://github.com/YuvrajSingh-mist/smolcluster
+Author: Yuvraj Singh (https://yuvrajsingh.io/)
+License: Apache License 2.0 (code), CC BY 4.0 (docs & artifacts)
+
+## Overview
+
+smolcluster implements distributed training and inference across mixed consumer hardware (Mac minis, Raspberry Pis, MacBooks, Windows machines, and Jetson devices) using PyTorch and raw TCP sockets. It prioritizes readability and educational clarity over raw throughput.
+
+## Distributed Training & Inference Algorithms
+
+1. **Fully Sharded Data Parallelism (FSDP)**: ZeRO-style data parallelism supporting Stage 0 (All-Reduce) and Stage 1 (optimizer state partitioning for ~1/N memory per worker), plus bounded staleness.
+2. **Classic Data Parallelism (ClassicDP)**: All-Reduce data parallelism where workers exchange gradients directly in a fully connected topology with configurable bounded staleness (K=0 sync, K>0 async).
+3. **Elastic Distributed Parallelism (EDP)**: Asynchronous data parallelism with stale gradient tolerance for mixed-speed clusters and stragglers.
+4. **SyncPS (Parameter Server)**: Barrier-based parameter server with strict consistency.
+5. **Model Parallelism (MP) & Pipeline (MPPipeline)**: Layer-wise distribution with streaming token generation and overlapped inter-layer transfers.
+6. **Expert Parallelism (EP)**: Sparse mixture-of-experts (MoE) training with distributed expert routing across nodes.
+
+## Zero-Config Discovery via grove
+
+Integrated with grove (by Swarnim Jain) for automatic node discovery over mDNS on macOS and TCP + Zeroconf on Linux/Jetson, with a live per-rank TUI dashboard (`grove start <script> -n N` and `grove join`).
+
+## Quick Start
+
+```bash
+git clone https://github.com/YuvrajSingh-mist/smolcluster.git
+cd smolcluster
+uv sync
+bash scripts/launch_edp_train_gpt.sh
+bash scripts/inference/launch_mp_inference.sh
+bash scripts/inference/launch_api.sh
+```
+
+## Links & Guides
+
+- Quick Start: https://smolcluster.com/quickstart.html
+- Mac Cluster Setup Guide: https://yuvrajsingh.io/posts/mac-cluster-setup-guide/
+- Jetson Orin Nano Cluster Guide: https://yuvrajsingh.io/posts/jetson-orin-nano-cluster-setup-guide/
+- Raspberry Pi Cluster Guide: https://yuvrajsingh.io/posts/raspberry-pi-cluster-setup-guide/

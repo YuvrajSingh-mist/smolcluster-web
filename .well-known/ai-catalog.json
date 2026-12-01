@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "provider": {
+    "name": "smolcluster",
+    "url": "https://smolcluster.com",
+    "contact": "mailto:yuvraj.mist@gmail.com"
+  },
+  "services": [
+    {
+      "id": "smolcluster-docs",
+      "type": "openapi",
+      "name": "smolcluster Documentation Endpoints",
+      "description": "Static Markdown and plain-text digests for smolcluster.",
+      "spec_url": "https://smolcluster.com/openapi.json",
+      "auth": "none"
+    }
+  ]
+}

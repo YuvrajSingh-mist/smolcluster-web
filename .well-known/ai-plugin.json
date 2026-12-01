@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "smolcluster",
+  "name_for_model": "smolcluster",
+  "description_for_human": "Distributed deep learning library for Mac minis, Raspberry Pis, and heterogeneous hardware using PyTorch and Python sockets.",
+  "description_for_model": "Static documentation and digests for smolcluster (FSDP, ClassicDP, EDP, SyncPS, Model Parallelism, Pipeline Parallelism, Expert Parallelism).",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://smolcluster.com/openapi.json"
+  },
+  "logo_url": "https://smolcluster.com/static/images/apple-touch-icon.png",
+  "contact_email": "yuvraj.mist@gmail.com",
+  "legal_info_url": "https://smolcluster.com/privacy.html"
+}

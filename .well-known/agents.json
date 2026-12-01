@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "name": "smolcluster",
+  "description": "Documentation and quick-start guides for the smolcluster distributed deep learning library.",
+  "url": "https://smolcluster.com",
+  "openapi": "https://smolcluster.com/openapi.json",
+  "auth": {
+    "type": "none",
+    "guide": "https://smolcluster.com/auth.md"
+  }
+}

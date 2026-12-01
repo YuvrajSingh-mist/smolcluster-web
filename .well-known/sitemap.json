@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "site": "https://smolcluster.com/",
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "urls": [
+    { "loc": "https://smolcluster.com/", "changefreq": "weekly", "priority": 1.0 },
+    { "loc": "https://smolcluster.com/quickstart.html", "changefreq": "monthly", "priority": 0.9 },
+    { "loc": "https://smolcluster.com/privacy.html", "changefreq": "yearly", "priority": 0.3 }
+  ]
+}

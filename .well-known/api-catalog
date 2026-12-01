@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://smolcluster.com/",
+      "service-desc": [
+        {
+          "href": "https://smolcluster.com/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://smolcluster.com/auth.md",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# agents.txt for smolcluster.com
+User-agent: *
+Allow: /
+Allow: /quickstart.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /index.md
+Allow: /openapi.json
+Allow: /feed.xml
+
+Contact: mailto:yuvraj.mist@gmail.com
+Terms: https://smolcluster.com/terms-of-use.md

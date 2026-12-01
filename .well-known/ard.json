@@ -1,0 +1,29 @@
+{
+  "version": "0.91",
+  "name": "smolcluster",
+  "description": "Open-source PyTorch library for distributed training and inference across heterogeneous hardware using Python sockets.",
+  "url": "https://smolcluster.com",
+  "authentication": {
+    "type": "none",
+    "docs": "https://smolcluster.com/auth.md"
+  },
+  "discovery": {
+    "llms_txt": "https://smolcluster.com/llms.txt",
+    "llms_full_txt": "https://smolcluster.com/llms-full.txt",
+    "sitemap_xml": "https://smolcluster.com/sitemap.xml",
+    "sitemap_json": "https://smolcluster.com/.well-known/sitemap.json",
+    "rss_feed": "https://smolcluster.com/feed.xml",
+    "markdown_twin": "https://smolcluster.com/index.md"
+  },
+  "interfaces": {
+    "openapi": "https://smolcluster.com/openapi.json",
+    "api_catalog": "https://smolcluster.com/.well-known/api-catalog"
+  },
+  "policies": {
+    "robots_txt": "https://smolcluster.com/robots.txt",
+    "agents_txt": "https://smolcluster.com/agents.txt",
+    "terms_of_use": "https://smolcluster.com/terms-of-use.md",
+    "tdmrep": "https://smolcluster.com/.well-known/tdmrep.json",
+    "security_txt": "https://smolcluster.com/.well-known/security.txt"
+  }
+}

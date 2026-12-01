@@ -1,0 +1,23 @@
+{
+  "name": "smolcluster",
+  "description": "Open-source PyTorch library for distributed training and inference across heterogeneous hardware.",
+  "url": "https://smolcluster.com",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "smolcluster",
+    "url": "https://smolcluster.com"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/markdown", "text/plain"],
+  "skills": [
+    {
+      "id": "read_docs",
+      "name": "Read smolcluster documentation",
+      "description": "Fetch overview, algorithm comparisons, and quick-start cluster setup guides."
+    }
+  ]
+}

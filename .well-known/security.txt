@@ -1,0 +1,7 @@
+Contact: mailto:yuvraj.mist@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://smolcluster.com/.well-known/security.txt
+Policy: https://smolcluster.com/privacy.html
+# AI & Prompt-Injection Vulnerability Disclosure:
+# Report security, AI safety, or prompt-injection vulnerabilities to yuvraj.mist@gmail.com.

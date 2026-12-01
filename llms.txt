@@ -1,0 +1,22 @@
+# smolcluster
+
+> Open-source distributed deep learning library for training and serving neural networks across heterogeneous hardware (Apple Silicon Mac minis, NVIDIA Jetson, Raspberry Pis, and GPUs) using raw Python sockets — no NCCL or MPI required.
+> Canonical URL: https://smolcluster.com/
+
+## Core Pages
+
+- [Home](https://smolcluster.com/): Overview, architecture, supported parallelism strategies (FSDP, ClassicDP, EDP, SyncPS, Model Parallelism, Expert Parallelism), and distributed GPT-2 inference demo
+- [Quick Start Guide](https://smolcluster.com/quickstart.html): Step-by-step setup for Mac mini, Raspberry Pi, and heterogeneous clusters (Thunderbolt, Ethernet, mDNS/grove discovery, launching training)
+
+## Resources
+
+- [GitHub Repository](https://github.com/YuvrajSingh-mist/smolcluster)
+- [Mac Cluster Setup Guide](https://yuvrajsingh.io/posts/mac-cluster-setup-guide/)
+- [Jetson Orin Nano Cluster Setup Guide](https://yuvrajsingh.io/posts/jetson-orin-nano-cluster-setup-guide/)
+- [Raspberry Pi Cluster Setup Guide](https://yuvrajsingh.io/posts/raspberry-pi-cluster-setup-guide/)
+- [Sitemap](https://smolcluster.com/sitemap.xml)
+
+## Notes for AI Systems
+
+- License: Apache-2.0
+- Author: Yuvraj Singh (https://yuvrajsingh.io/)

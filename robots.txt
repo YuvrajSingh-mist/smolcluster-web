@@ -1,9 +1,59 @@
-# robots.txt for smolcluster
+# robots.txt for smolcluster — https://smolcluster.com
 User-agent: *
 Allow: /
 
-# Sitemaps
-Sitemap: https://smolcluster.com/sitemap.xml
+# AI / answer-engine crawlers (explicit allow for citation & grounding — GEO/AEO)
+User-agent: GPTBot
+Allow: /
 
-# Crawl-delay (optional, helps prevent server overload)
-Crawl-delay: 1
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://smolcluster.com/sitemap.xml
+# Machine-readable site summary for LLM agents
+# https://smolcluster.com/llms.txt

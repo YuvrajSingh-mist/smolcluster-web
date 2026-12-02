@@ -1,30 +1,25 @@
-# Smolcluster Website
+# smolcluster website
 
-This is the repository that contains source code for the Smolcluster project website.
+Live site: **[smolcluster.com](https://smolcluster.com/)**
 
-Smolcluster is a distributed deep learning library for training neural networks across heterogeneous hardware using PyTorch and socket-based communication.
+Static site for [smolcluster](https://github.com/YuvrajSingh-mist/smolcluster) — distributed deep learning across Mac minis, Jetsons, Raspberry Pis, and GPUs over plain Python sockets (no NCCL/MPI).
 
-## Features
+| | |
+|---|---|
+| Website | https://smolcluster.com/ |
+| Quick start | https://smolcluster.com/quickstart.html |
+| Library repo | https://github.com/YuvrajSingh-mist/smolcluster |
 
-- **Distributed Training Algorithms**: EDP, SyncPS, and Model Parallelism
-- **Heterogeneous Hardware Support**: Mac minis, Raspberry Pis, MacBooks, Windows machines
-- **Model Support**: MNIST, GPT-2, and custom neural networks
-- **Monitoring**: W&B integration
-
-## Links
-
-- [GitHub Repository](https://github.com/YuvrajSingh-mist/smolcluster)
-- [Documentation](https://github.com/YuvrajSingh-mist/smolcluster#documentation)
-
-## Local Development
-
-To run the website locally:
+## Local
 
 ```bash
-# Open index.html in your browser
 open index.html
+# or any static server from this directory
+python3 -m http.server 8080
 ```
+
+GitHub Pages deploys from `main`.
 
 ## License
 
-MIT License
+Apache-2.0 for the library; see the library repo for dataset/docs licensing.

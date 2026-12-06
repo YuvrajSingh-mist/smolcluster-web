@@ -2,18 +2,24 @@
   "name": "smolcluster - Distributed Deep Learning Library",
   "short_name": "smolcluster",
   "description": "Distributed deep learning library for training neural networks across heterogeneous hardware using PyTorch",
-  "start_url": "/smolcluster-web/",
-  "scope": "/smolcluster-web/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#faf8f5",
+  "theme_color": "#8a7355",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/smolcluster-web/static/images/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/static/images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "categories": ["productivity", "development", "education"],

@@ -33,6 +33,36 @@
     return encodeURIComponent(String(s || ''));
   }
 
+
+  function withUtm(url, source, medium, campaign) {
+    try {
+      var u = new URL(url, (typeof CFG !== 'undefined' && CFG.siteUrl) || 'https://example.com/');
+      u.searchParams.set('utm_source', source);
+      u.searchParams.set('utm_medium', medium);
+      u.searchParams.set('utm_campaign', campaign);
+      return u.toString();
+    } catch (e) {
+      var join = String(url || '').indexOf('?') >= 0 ? '&' : '?';
+      return String(url || '') + join +
+        'utm_source=' + encodeURIComponent(source) +
+        '&utm_medium=' + encodeURIComponent(medium) +
+        '&utm_campaign=' + encodeURIComponent(campaign);
+    }
+  }
+
+  function trackShare(eventName, props) {
+    try {
+      if (global.posthog && typeof global.posthog.capture === 'function') {
+        global.posthog.capture(eventName, Object.assign({
+          path: (global.location && global.location.pathname) || '',
+          page_url: (global.location && global.location.href) || '',
+          site: SITE_LABEL
+        }, props || {}));
+      }
+    } catch (err) {}
+  }
+
+
   function injectStyles() {
     if (styleInjected) return;
     styleInjected = true;
@@ -79,28 +109,38 @@
   function buildHtml(opts) {
     var title = opts.title || document.title || SITE_LABEL;
     var url = opts.url || (global.location && global.location.href) || CFG.siteUrl;
-    var prompt = askPrompt(title, url);
-    var q = enc(prompt);
-    var tweet = shareText(title, url);
-    if (tweet.indexOf(url) === -1) tweet = tweet.replace(/\s+$/, '') + '\n' + url;
+    var urlLinkedin = withUtm(url, 'linkedin', 'social', 'post_share');
+    var urlX = withUtm(url, 'x', 'social', 'post_share');
+    var urlCopy = withUtm(url, 'copy', 'share', 'post_share');
+    var urlChatgpt = withUtm(url, 'chatgpt', 'ai', 'ask_ai');
+    var urlClaude = withUtm(url, 'claude', 'ai', 'ask_ai');
+    var urlGemini = withUtm(url, 'gemini', 'ai', 'ask_ai');
+    var promptChatgpt = askPrompt(title, urlChatgpt);
+    var promptClaude = askPrompt(title, urlClaude);
+    var promptGemini = askPrompt(title, urlGemini);
+    var tweet = shareText(title, urlX);
+    if (tweet.indexOf(urlX) === -1) tweet = tweet.replace(/\s+$/, '') + '\n' + urlX;
     var xUrl = 'https://twitter.com/intent/tweet?text=' + enc(tweet);
-    var liUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(url);
-    var chatgpt = 'https://chatgpt.com/?q=' + q;
-    var claude = 'https://claude.ai/new?q=' + q;
-    var gemini = 'https://www.google.com/search?udm=50&q=' + q;
+    var liUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(urlLinkedin);
+    var chatgpt = 'https://chatgpt.com/?q=' + enc(promptChatgpt);
+    var claude = 'https://claude.ai/new?q=' + enc(promptClaude);
+    var gemini = 'https://www.google.com/search?udm=50&q=' + enc(promptGemini);
     var mdName = opts.mdName || CFG.mdName || 'page.md';
 
     return '' +
       '<section class="post-share-ai" aria-label="Share and ask AI"' +
       ' data-share-url="' + url.replace(/"/g, '&quot;') + '"' +
-      ' data-ask-prompt="' + prompt.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' +
+      ' data-copy-url="' + urlCopy.replace(/"/g, '&quot;') + '"' +
+      ' data-ask-prompt-chatgpt="' + promptChatgpt.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' +
+      ' data-ask-prompt-claude="' + promptClaude.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' +
+      ' data-ask-prompt-gemini="' + promptGemini.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' +
       ' data-md-name="' + mdName.replace(/"/g, '&quot;') + '">' +
       '<div class="post-share-ai__block">' +
         '<h4 class="post-share-ai__label">Share</h4>' +
         '<div class="post-share-ai__row" role="list">' +
-          '<a class="post-share-ai__btn" role="listitem" href="' + liUrl + '" target="_blank" rel="noopener noreferrer" data-tip="Share on LinkedIn" aria-label="Share on LinkedIn">' + SVG.linkedin + '</a>' +
-          '<a class="post-share-ai__btn" role="listitem" href="' + xUrl + '" target="_blank" rel="noopener noreferrer" data-tip="Share on X" aria-label="Share on X">' + SVG.x + '</a>' +
-          '<button type="button" class="post-share-ai__btn" data-action="copy-link" data-tip="Copy page link" aria-label="Copy page link">' + SVG.link + '</button>' +
+          '<a class="post-share-ai__btn" role="listitem" href="' + liUrl + '" target="_blank" rel="noopener noreferrer" data-action="share" data-provider="linkedin" data-tip="Share on LinkedIn" aria-label="Share on LinkedIn">' + SVG.linkedin + '</a>' +
+          '<a class="post-share-ai__btn" role="listitem" href="' + xUrl + '" target="_blank" rel="noopener noreferrer" data-action="share" data-provider="x" data-tip="Share on X" aria-label="Share on X">' + SVG.x + '</a>' +
+          '<button type="button" class="post-share-ai__btn" data-action="copy-link" data-provider="copy" data-tip="Copy page link" aria-label="Copy page link">' + SVG.link + '</button>' +
         '</div>' +
       '</div>' +
       '<div class="post-share-ai__block">' +
@@ -161,7 +201,12 @@
     host.appendChild(root);
 
     var shareUrl = root.getAttribute('data-share-url') || global.location.href;
-    var prompt = root.getAttribute('data-ask-prompt') || '';
+    var copyUrl = root.getAttribute('data-copy-url') || shareUrl;
+    var askPrompts = {
+      ChatGPT: root.getAttribute('data-ask-prompt-chatgpt') || '',
+      Claude: root.getAttribute('data-ask-prompt-claude') || '',
+      Gemini: root.getAttribute('data-ask-prompt-gemini') || ''
+    };
     var mdName = root.getAttribute('data-md-name') || 'page.md';
     var markdown = opts.markdown || '';
     var toast = root.querySelector('.post-share-ai__toast');
@@ -223,9 +268,26 @@
       if (!btn || !root.contains(btn)) return;
       var action = btn.getAttribute('data-action');
 
+      if (action === 'share') {
+        var shareProvider = btn.getAttribute('data-provider') || 'unknown';
+        trackShare('post_share_click', {
+          utm_source: shareProvider,
+          utm_medium: 'social',
+          utm_campaign: 'post_share',
+          provider: shareProvider
+        });
+        return;
+      }
+
       if (action === 'copy-link') {
         event.preventDefault();
-        copyText(shareUrl)
+        trackShare('post_share_click', {
+          utm_source: 'copy',
+          utm_medium: 'share',
+          utm_campaign: 'post_share',
+          provider: 'copy'
+        });
+        copyText(copyUrl)
           .then(function () { showToast('Link copied'); })
           .catch(function () { showToast('Could not copy link'); });
         return;
@@ -233,8 +295,16 @@
 
       if (action === 'ask-ai') {
         var provider = btn.getAttribute('data-provider') || 'the chat';
-        if (prompt) {
-          copyText(prompt).then(function () {
+        var sourceKey = provider.toLowerCase();
+        var askPromptText = askPrompts[provider] || askPrompts.ChatGPT || '';
+        trackShare('post_ask_ai_click', {
+          utm_source: sourceKey,
+          utm_medium: 'ai',
+          utm_campaign: 'ask_ai',
+          provider: sourceKey
+        });
+        if (askPromptText) {
+          copyText(askPromptText).then(function () {
             showToast('Question copied. Paste in ' + provider + ': Ctrl+V, or ⌘V on a Mac.');
           }).catch(function () {});
         }

@@ -14,7 +14,7 @@
   "askPrompt": "Read {url} \u2014 smolcluster is an open-source distributed deep learning library for training and serving neural networks across heterogeneous hardware (Apple Silicon Mac minis, NVIDIA Jetson, Raspberry Pis, and GPUs) using raw Python sockets \u2014 no NCCL or MPI required. Page title: \"{title}\". Explain what it is, how the parallelism strategies work (FSDP, ClassicDP, EDP, SyncPS, model/expert parallelism), and how I'd stand up a small mixed Mac mini / Jetson / Pi cluster. I'll ask follow-ups after that."
 };
 
-  var RAIL_QUERY = '(min-width: ' + (CFG.contentMax + 560) + 'px)';
+  var RAIL_QUERY = '(min-width: 1240px)';
   var SITE_LABEL = CFG.siteLabel;
   var active = null;
   var styleInjected = false;
@@ -79,12 +79,12 @@
       '.post-share-ai__btn:hover,.post-share-ai__btn:focus-visible{background:rgba(138,115,85,.08);border-color:#a99478;outline:none;transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(138,115,85,.28)}' +
       '.post-share-ai__toast{margin-top:.7rem;font-family:"Crimson Pro",Georgia,serif;font-size:.82rem;font-style:italic;color:#8a7355}' +
       '.post-share-ai__toast[hidden]{display:none}' +
-      '.post-share-ai--rail{position:fixed!important;top:calc(' + CFG.navHeight + 'px + 2.4rem)!important;right:max(12px,calc((100vw - ' + CFG.contentMax + 'px) / 2 - 280px))!important;left:auto!important;bottom:auto!important;z-index:55!important;width:min(190px,calc((100vw - ' + CFG.contentMax + 'px) / 2 - 40px))!important;max-width:190px!important;margin:0!important;padding:0!important;border:none!important;background:transparent!important;box-shadow:none!important;transition:opacity .28s ease,transform .28s ease}' +
+      '.post-share-ai--rail{position:fixed!important;top:calc(' + CFG.navHeight + 'px + 2.4rem)!important;right:max(14px,calc((100vw - ' + CFG.contentMax + 'px) / 2 - 244px))!important;left:auto!important;bottom:auto!important;z-index:55!important;width:190px!important;max-width:190px!important;margin:0!important;padding:0!important;border:none!important;background:transparent!important;box-shadow:none!important;transition:opacity .28s ease,transform .28s ease}' +
       '.post-share-ai--rail.is-out{opacity:0;transform:translateY(8px);pointer-events:none}' +
       '.post-share-ai--rail .post-share-ai__block+.post-share-ai__block{margin-top:.65rem;padding-top:.65rem}' +
       '.post-share-ai--rail .post-share-ai__label{margin:0 0 .35rem;font-size:.55rem}' +
       '.post-share-ai--rail .post-share-ai__row{flex-wrap:nowrap;gap:.35rem}' +
-      '.post-share-ai--rail .post-share-ai__btn{width:1.9rem;height:1.9rem;flex:none}' +
+      '.post-share-ai--rail .post-share-ai__btn{width:2.05rem;height:2.05rem;flex:none}' +
       '.post-share-ai--rail .post-share-ai__toast{margin-top:.5rem;font-size:.76rem}' +
       '.post-share-ai--inline{max-width:' + CFG.contentMax + 'px;margin-left:auto;margin-right:auto;padding-left:1.4rem;padding-right:1.4rem;box-sizing:border-box}' +
       '@media (max-width:720px){.post-share-ai__btn[data-tip]::after{display:none}}';
